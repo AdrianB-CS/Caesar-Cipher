@@ -1,47 +1,48 @@
 import art
-print(art.logo)
-round = 0
 
-alphabet = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
+alphabet = list("abcdefghijklmnopqrstuvwxyz")
+round_num = 0
 
-number = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"]
-symbol = ["!", "@", "#", "$", "%", "^", "&", "*", "(", ")"]
-space = " "
-# These are for error handling.
-
-
-def caesar(shift):
+def caesar(text, shift, direction):
     output_text = ""
 
-    for letter in text:
-        if direction == "decode":
-            shift *= -1
-        if text in space or text in number or text in symbol:
-            print("You have entered an invalid input. Please try again.")
-        else:
-            shifted_position = alphabet.index(letter) + shift
-            shifted_position %= len(alphabet)
+    shift %= len(alphabet)
+
+    # reverse shift once if decoding (NOT inside the loop)
+    if direction == "decode":
+        shift *= -1
+
+    for ch in text:
+        # keep spaces as-is so you can write multiple words
+        if ch == " ":
+            output_text += " "
+        # shift only letters
+        elif ch in alphabet:
+            shifted_position = (alphabet.index(ch) + shift) % len(alphabet)
             output_text += alphabet[shifted_position]
+        # keep anything else (numbers/symbols) unchanged
+        else:
+            output_text += ch
 
-    if output_text:
-        print(f"Here is the {direction}d result: {output_text}")
+    return output_text
 
 
-restart = ""
-
-while restart == "r" or not restart:
+restart = "r"
+while restart == "r":
     print(art.logo)
-    round += 1
-    print("You are starting round #" + str(round))
+    round_num += 1
+    print(f"You are starting round #{round_num}")
 
     direction = input("Type 'encode' to encrypt, type 'decode' to decrypt:\n").lower()
     text = input("Type your message:\n").lower()
     shift = int(input("Type the shift number:\n"))
 
-    caesar(shift)
-    restart = input("Type 'r' to restart the program. Type 'e' to end the program.").lower()
-if restart == "e":
-    print("Game Over!")
+    result = caesar(text, shift, direction)
+    print(f"Here is the {direction}d result: {result}")
+
+    restart = input("Type 'r' to restart the program. Type 'e' to end the program:\n").lower()
+
+print("Game Over!")
 
 
 
